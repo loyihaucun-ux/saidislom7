@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURELIA PALACE — Ultra-luxury 5-star sanctuary offering timeless elegance, bespoke suites, Michelin-inspired dining, and serene beachfront hospitality." />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>AURELIA PALACE | Five-Star Luxury Hotel &amp; Sanctuary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Display) & Plus Jakarta Sans (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-crest">AP</div>
+      <span class="preloader-brand">AURELIA PALACE</span>
+      <div class="preloader-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sticky Header & Navigation -->
+  <header id="site-header" class="site-header">
+    <div class="container header-container">
+      <!-- Luxury Hotel Logo -->
+      <a href="#home" class="brand-logo" aria-label="Aurelia Palace Home">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 34,18 18,34 2,18" stroke="currentColor" stroke-width="1.3"/>
+            <polygon points="18,7 29,18 18,29 7,18" stroke="currentColor" stroke-width="0.9"/>
+            <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo-text-group">
+          <span class="logo-title">AURELIA PALACE</span>
+          <span class="logo-subtitle">GENEVA &bull; DUBAI &bull; MONACO</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav_about">About Us</a></li>
+          <li class="nav-dropdown">
+            <a href="#rooms" class="nav-link dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              <span data-i18n="nav_rooms">Rooms &amp; Suites</span>
+              <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+            <ul class="dropdown-menu" role="menu">
+              <li><a href="#rooms" data-room-filter="deluxe" role="menuitem">Deluxe Room</a></li>
+              <li><a href="#rooms" data-room-filter="executive" role="menuitem">Executive Suite</a></li>
+              <li><a href="#rooms" data-room-filter="presidential" role="menuitem">Presidential Suite</a></li>
+              <li><a href="#rooms" data-room-filter="royal" role="menuitem">Royal Penthouse Suite</a></li>
+            </ul>
+          </li>
+          <li><a href="#restaurant" class="nav-link" data-i18n="nav_restaurant">Restaurant</a></li>
+          <li class="nav-dropdown">
+            <a href="#services" class="nav-link dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              <span data-i18n="nav_services">Services</span>
+              <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+            <ul class="dropdown-menu" role="menu">
+              <li><a href="#services" role="menuitem">Infinity Pool &amp; Beach</a></li>
+              <li><a href="#services" role="menuitem">Aurelia Thermal Spa</a></li>
+              <li><a href="#services" role="menuitem">Chauffeur &amp; Helipad</a></li>
+              <li><a href="#offers" role="menuitem">Curated Offers</a></li>
+            </ul>
+          </li>
+          <li><a href="#gallery" class="nav-link" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Language Selector -->
+        <div class="lang-selector" id="lang-selector">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <span id="current-lang">EN</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" role="listbox" aria-label="Languages">
+            <li><button type="button" class="lang-option active" data-lang="en">EN &mdash; English</button></li>
+            <li><button type="button" class="lang-option" data-lang="fr">FR &mdash; Fran&ccedil;ais</button></li>
+            <li><button type="button" class="lang-option" data-lang="uz">UZ &mdash; O&lsquo;zbekcha</button></li>
+          </ul>
+        </div>
+
+        <a href="#booking" class="btn btn-gold btn-sm header-book-btn" data-i18n="btn_book_now">BOOK NOW</a>
+
+        <!-- Mobile Hamburger -->
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <span class="logo-title">AURELIA PALACE</span>
+        <button type="button" class="mobile-close-btn" id="mobile-close-btn" aria-label="Close Navigation Menu">&times;</button>
+      </div>
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-i18n="nav_about">About Us</a></li>
+          <li><a href="#rooms" class="mobile-nav-link" data-i18n="nav_rooms">Rooms &amp; Suites</a></li>
+          <li><a href="#restaurant" class="mobile-nav-link" data-i18n="nav_restaurant">Restaurant</a></li>
+          <li><a href="#services" class="mobile-nav-link" data-i18n="nav_services">Services</a></li>
+          <li><a href="#offers" class="mobile-nav-link">Special Offers</a></li>
+          <li><a href="#gallery" class="mobile-nav-link" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="mobile-lang-row">
+          <span>Language:</span>
+          <button type="button" class="mobile-lang-chip active" data-lang="en">EN</button>
+          <button type="button" class="mobile-lang-chip" data-lang="fr">FR</button>
+          <button type="button" class="mobile-lang-chip" data-lang="uz">UZ</button>
+        </div>
+        <a href="#booking" class="btn btn-gold btn-block mobile-nav-link" data-i18n="btn_book_stay">BOOK YOUR STAY</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. FULL-SCREEN CINEMATIC HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
+          alt="Aurelia Palace illuminated luxury facade and reflecting pool at twilight"
+          class="hero-bg-img"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow reveal-up">FIVE-STAR PALACE &amp; PRIVATE SANCTUARY</p>
+        <h1 class="hero-title reveal-up" data-i18n="hero_title">Experience Luxury Beyond Expectations</h1>
+        <p class="hero-subtitle reveal-up" data-i18n="hero_subtitle">
+          Discover a world of elegance, comfort, and unforgettable hospitality where timeless architecture meets serene coastal horizons.
+        </p>
+        <div class="hero-cta-group reveal-up">
+          <a href="#booking" class="btn btn-gold btn-lg" data-i18n="btn_book_stay">BOOK YOUR STAY</a>
+          <a href="#about" class="btn btn-outline-light btn-lg" data-i18n="btn_explore">EXPLORE HOTEL</a>
+        </div>
+      </div>
+
+      <a href="#booking" class="scroll-indicator" aria-label="Scroll down to reservation section">
+        <span class="scroll-text">SCROLL</span>
+        <span class="scroll-track"><span class="scroll-dot"></span></span>
+      </a>
+    </section>
+
+    <!-- 2. INTERACTIVE RESERVATION & BOOKING ENGINE -->
+    <section id="booking" class="booking-section">
+      <div class="container">
+        <div class="booking-card glass-panel reveal-up">
+          <div class="booking-header">
+            <div>
+              <span class="section-eyebrow">PRIVATE RESERVATIONS</span>
+              <h2 class="booking-title">Reserve Your Sanctuary</h2>
+            </div>
+            <span class="demo-badge" title="Interactive frontend simulation">
+              <span class="pulse-dot"></span> Interactive Demo Reservation Request
+            </span>
+          </div>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="booking-grid">
+              <div class="form-group">
+                <label for="checkin-date">Check-In Date</label>
+                <input type="date" id="checkin-date" name="checkin" required />
+                <span class="field-error" id="err-checkin"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-date">Check-Out Date</label>
+                <input type="date" id="checkout-date" name="checkout" required />
+                <span class="field-error" id="err-checkout"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="room-category">Suite Category</label>
+                <select id="room-category" name="category" required>
+                  <option value="deluxe" data-price="650">Deluxe Room &mdash; $650 / night</option>
+                  <option value="executive" data-price="1150">Executive Suite &mdash; $1,150 / night</option>
+                  <option value="presidential" data-price="2400">Presidential Suite &mdash; $2,400 / night</option>
+                  <option value="royal" data-price="4800">Royal Penthouse Suite &mdash; $4,800 / night</option>
+                </select>
+                <span class="field-error" id="err-category"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="num-rooms">Rooms</label>
+                <select id="num-rooms" name="rooms" required>
+                  <option value="1">1 Suite</option>
+                  <option value="2">2 Suites</option>
+                  <option value="3">3 Suites</option>
+                  <option value="4">4 Suites</option>
+                </select>
+                <span class="field-error" id="err-rooms"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="num-adults">Adults</label>
+                <select id="num-adults" name="adults" required>
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                  <option value="6">6 Adults</option>
+                </select>
+                <span class="field-error" id="err-adults"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="num-children">Children</label>
+                <select id="num-children" name="children">
+                  <option value="0" selected>0 Children</option>
+                  <option value="1">1 Child</option>
+                  <option value="2">2 Children</option>
+                  <option value="3">3 Children</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Live Price Preview Bar -->
+            <div class="booking-live-bar">
+              <div class="live-summary-info">
+                <span id="live-nights-display">3 Nights</span>
+                <span class="sep">&bull;</span>
+                <span id="live-room-display">Deluxe Room (1 Suite)</span>
+                <span class="sep">&bull;</span>
+                <span id="live-guests-display">2 Adults</span>
+              </div>
+              <div class="live-price-group">
+                <span class="live-price-label">Estimated Total (incl. taxes):</span>
+                <strong id="live-total-price" class="live-price-amount">$2,243</strong>
+              </div>
+              <button type="submit" class="btn btn-gold btn-lg" id="search-availability-btn">
+                Search Availability
+              </button>
+            </div>
+          </form>
+
+          <!-- Interactive Booking Summary & Demo Confirmation Screen -->
+          <div id="booking-result" class="booking-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT THE HOTEL -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media-stack reveal-left">
+            <div class="about-img-primary">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+                alt="Aurelia Palace grand courtyard architecture and palm gardens"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-img-secondary">
+              <img
+                src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80"
+                alt="Artisanal marble lobby lounge with bespoke golden chandelier"
+                loading="lazy"
+              />
+            </div>
+            <div class="heritage-badge">
+              <span class="heritage-year">EST. 1928</span>
+              <span class="heritage-label">A Century of Haute Hospitality</span>
+            </div>
+          </div>
+
+          <div class="about-content reveal-right">
+            <span class="section-eyebrow">OUR HERITAGE &amp; PHILOSOPHY</span>
+            <h2 class="section-title">Where Architectural Grandeur Meets Intimate Serenity</h2>
+            <p class="lead-text">
+              Founded in 1928 as a private coastal estate for European royalty and discerning travelers, Aurelia Palace stands today as an icon of bespoke five-star living.
+            </p>
+            <p class="body-text">
+              Every corridor pairs hand-carved Carrara marble, warm brushed brass, and museum-grade contemporary art with intuitive butler service. Our philosophy is simple: true luxury is never loud—it is felt in effortless calm, anticipatory care, and unforgettable moments tailored exclusively to you.
+            </p>
+
+            <!-- Animated Statistics Counters -->
+            <div class="stats-grid" id="stats-counter-grid">
+              <div class="stat-item">
+                <div class="stat-number-row">
+                  <span class="stat-number" data-target="148">0</span>
+                  <span class="stat-suffix">+</span>
+                </div>
+                <span class="stat-label">Bespoke Suites &amp; Villas</span>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number-row">
+                  <span class="stat-number" data-target="3">0</span>
+                </div>
+                <span class="stat-label">Michelin-Starred Venues</span>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number-row">
+                  <span class="stat-number" data-target="98">0</span>
+                  <span class="stat-suffix">%</span>
+                </div>
+                <span class="stat-label">Returning Guest Satisfaction</span>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number-row">
+                  <span class="stat-number" data-target="24">0</span>
+                  <span class="stat-suffix">/7</span>
+                </div>
+                <span class="stat-label">Dedicated Butler Service</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <button type="button" class="btn btn-dark" id="discover-more-btn">Discover Our Story</button>
+              <a href="#services" class="btn-link-gold">Explore Palace Amenities &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ROOMS & SUITES -->
+    <section id="rooms" class="rooms-section section-padding bg-ivory">
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="section-eyebrow">ACCOMMODATIONS</span>
+          <h2 class="section-title">Sanctuaries of Refined Comfort</h2>
+          <p class="section-desc">
+            Designed with custom Italian furnishings, panoramic sea-view terraces, and personalized sleep menus.
+          </p>
+        </div>
+
+        <div class="rooms-grid" id="rooms-grid">
+          <!-- Room cards rendered dynamically and enhanced by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOTEL SERVICES & AMENITIES -->
+    <section id="services" class="services-section section-padding bg-obsidian">
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="section-eyebrow">SIGNATURE EXPERIENCES</span>
+          <h2 class="section-title text-light">Curated Palace Services</h2>
+          <p class="section-desc text-muted-light">
+            From private yacht moorings to holistic thermal rituals, every desire is anticipated before it is spoken.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M6 12V6a2 2 0 0 1 4 0v6"/><path d="M14 12V6a2 2 0 0 1 4 0v6"/><path d="M6 9h4"/><path d="M14 9h4"/></svg>
+            </div>
+            <h3>Infinity Swimming Pool</h3>
+            <p>Heated horizon-edge saltwater pool overlooking the coastline with private cabanas and chilled towel service.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22c4.97 0 9-3.58 9-8 0-4.5-4.5-8.5-9-12-4.5 3.5-9 7.5-9 12 0 4.42 4.03 8 9 8z"/><path d="M12 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+            </div>
+            <h3>Luxury Spa &amp; Wellness</h3>
+            <p>2,500 sqm sanctuary featuring hammam suites, 24-karat gold facials, hydrotherapy pools, and sound healing.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M2 10.5v3"/><path d="M22 10.5v3"/><path d="M12 6.5v11"/></svg>
+            </div>
+            <h3>Fitness Center</h3>
+            <p>Technogym Artis studio, private Pilates &amp; yoga pavilion, and dedicated Olympic athletic performance coaches.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </div>
+            <h3>Fine Dining Restaurant</h3>
+            <p>Haute gastronomy led by Executive Chef Laurent Vance with a 4,000-label vintage cellar and oceanfront terrace.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
+            <h3>Airport Transfer</h3>
+            <p>Bespoke Rolls-Royce Ghost chauffeur fleet, VIP tarmac meet-and-greet, and private rooftop helipad transfers.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M12 2v2"/></svg>
+            </div>
+            <h3>24/7 Concierge</h3>
+            <p>Les Clefs d&rsquo;Or concierge desk arranging private museum viewings, yacht charters, and coveted front-row access.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+            </div>
+            <h3>Conference Rooms</h3>
+            <p>Grand crystal ballroom and soundproof diplomatic boardrooms equipped with 8K telepresence and simultaneous translation.</p>
+          </article>
+
+          <article class="service-card reveal-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M2 21c3 0 4-1 6-1s3 1 6 1 3-1 6-1"/></svg>
+            </div>
+            <h3>Private Beach</h3>
+            <p>600 meters of secluded white-sand cove with butler-attended sun loungers, reef snorkeling, and sunset bonfires.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINE DINING RESTAURANT SECTION -->
+    <section id="restaurant" class="restaurant-section section-padding">
+      <div class="container">
+        <div class="restaurant-grid">
+          <div class="restaurant-content reveal-left">
+            <span class="section-eyebrow">HAUTE GASTRONOMY</span>
+            <h2 class="section-title">L&rsquo;Orangerie &amp; Le Ciel Lounge</h2>
+            <p class="lead-text">
+              An ode to Mediterranean coastal terroir and classical French artistry, crafted from rare seasonal harvests.
+            </p>
+            <p class="body-text">
+              Dine beneath vaulted glass ceilings overlooking illuminated botanical gardens. Each tasting journey is paired by our Head Sommelier with rare vintages from Bordeaux, Burgundy, and boutique global estates.
+            </p>
+
+            <div class="culinary-highlights">
+              <div class="highlight-item">
+                <span class="highlight-tag">SIGNATURE</span>
+                <h4>Blue Lobster &amp; Saffron Velout&eacute;</h4>
+                <p>Line-caught Brittany lobster, Oscietra caviar, aged champagne reduction.</p>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-tag">CELLAR</span>
+                <h4>4,000+ Rare Vintage Labels</h4>
+                <p>Private subterranean tasting vault curated for intimate collector dinners.</p>
+              </div>
+            </div>
+
+            <div class="hours-box">
+              <div class="hours-row">
+                <span>Breakfast Salon</span>
+                <strong>07:00 &ndash; 11:00</strong>
+              </div>
+              <div class="hours-row">
+                <span>Afternoon Tea &amp; Patisserie</span>
+                <strong>14:30 &ndash; 17:30</strong>
+              </div>
+              <div class="hours-row">
+                <span>Fine Dining &amp; Tasting Menu</span>
+                <strong>19:00 &ndash; 23:30</strong>
+              </div>
+            </div>
+
+            <div class="restaurant-actions">
+              <button type="button" class="btn btn-dark" id="view-menu-btn">View Menu</button>
+              <button type="button" class="btn btn-gold" id="reserve-table-btn">Reserve a Table</button>
+            </div>
+          </div>
+
+          <div class="restaurant-visuals reveal-right">
+            <div class="rest-img-main">
+              <img
+                src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80"
+                alt="Fine dining candlelit restaurant table setting and artisanal cocktail"
+                loading="lazy"
+              />
+            </div>
+            <div class="rest-img-sub">
+              <img
+                src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80"
+                alt="Michelin-style plated gourmet dish prepared by executive chef"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALLERY WITH LIGHTBOX -->
+    <section id="gallery" class="gallery-section section-padding bg-ivory">
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="section-eyebrow">VISUAL JOURNEY</span>
+          <h2 class="section-title">Inside Aurelia Palace</h2>
+          <p class="section-desc">
+            Explore our architectural landmarks, sunlit suites, infinity waters, and tranquil wellness spaces.
+          </p>
+        </div>
+
+        <!-- Gallery Filter Tabs -->
+        <div class="gallery-filters reveal-up" role="tablist" aria-label="Gallery Categories">
+          <button type="button" class="filter-btn active" data-filter="all">All Views</button>
+          <button type="button" class="filter-btn" data-filter="exterior">Exterior &amp; Views</button>
+          <button type="button" class="filter-btn" data-filter="rooms">Luxury Rooms</button>
+          <button type="button" class="filter-btn" data-filter="pool">Pool &amp; Spa</button>
+          <button type="button" class="filter-btn" data-filter="dining">Restaurant &amp; Lobby</button>
+        </div>
+
+        <!-- Responsive Masonry-Style Grid -->
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated dynamically from galleryData in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SPECIAL OFFERS -->
+    <section id="offers" class="offers-section section-padding">
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="section-eyebrow">BESPOKE PRIVILEGES</span>
+          <h2 class="section-title">Curated Packages &amp; Offers</h2>
+          <p class="section-desc">
+            Thoughtfully composed stays combining private experiences, culinary indulgences, and privileged suite rates.
+          </p>
+        </div>
+
+        <div class="offers-grid" id="offers-grid">
+          <!-- Rendered dynamically from offersData in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TESTIMONIALS CAROUSEL -->
+    <section id="testimonials" class="testimonials-section section-padding bg-obsidian">
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="section-eyebrow">GUEST CHRONICLES</span>
+          <h2 class="section-title text-light">Words From Discerning Guests</h2>
+        </div>
+
+        <div class="testimonial-slider" id="testimonial-slider" aria-roledescription="carousel">
+          <div class="testimonial-track" id="testimonial-track">
+            <!-- Slides populated by script.js -->
+          </div>
+
+          <div class="testimonial-controls">
+            <button type="button" class="slider-arrow" id="prev-testimonial" aria-label="Previous Guest Review">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="slider-dots" id="testimonial-dots" role="tablist" aria-label="Testimonial slides"></div>
+            <button type="button" class="slider-arrow" id="next-testimonial" aria-label="Next Guest Review">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT SECTION -->
+    <section id="contact" class="contact-section section-padding">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Hotel Information & Map -->
+          <div class="contact-info-col reveal-left">
+            <span class="section-eyebrow">CONCIERGE DESK</span>
+            <h2 class="section-title">Connect With Aurelia Palace</h2>
+            <p class="body-text">
+              Whether arranging a private aviation arrival, a bespoke celebration, or an extended palace residence, our team is at your disposal 24 hours a day.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <span class="detail-label">PALACE ADDRESS</span>
+                <p>18 Promenade des Palmiers, 1204 Geneva / C&ocirc;te d&rsquo;Azur Riviera</p>
+              </div>
+              <div class="contact-detail-item">
+                <span class="detail-label">DIRECT RESERVATIONS</span>
+                <p><a href="tel:+41225550198">+41 22 555 01 98</a></p>
+              </div>
+              <div class="contact-detail-item">
+                <span class="detail-label">CONCIERGE &amp; INQUIRIES</span>
+                <p><a href="mailto:concierge@aureliapalace.com">concierge@aureliapalace.com</a></p>
+              </div>
+            </div>
+
+            <div class="social-links-row" aria-label="Hotel Social Media">
+              <a href="#contact" class="social-pill" data-social="Instagram" aria-label="Instagram">Instagram</a>
+              <a href="#contact" class="social-pill" data-social="LinkedIn" aria-label="LinkedIn">LinkedIn</a>
+              <a href="#contact" class="social-pill" data-social="X / Twitter" aria-label="X">X</a>
+              <a href="#contact" class="social-pill" data-social="YouTube" aria-label="YouTube">YouTube</a>
+            </div>
+
+            <!-- Interactive Map Placeholder -->
+            <div class="map-card" role="region" aria-label="Hotel Location Map">
+              <div class="map-visual">
+                <div class="map-grid-lines"></div>
+                <div class="map-coastline"></div>
+                <div class="map-pin">
+                  <span class="pin-pulse"></span>
+                  <span class="pin-core">AP</span>
+                </div>
+                <div class="map-caption">
+                  <strong>Aurelia Palace Waterfront Estate</strong>
+                  <span>46.2044&deg; N, 6.1432&deg; E &bull; Private Marina &amp; Helipad</span>
+                </div>
+                <button type="button" class="btn btn-outline-light btn-sm map-directions-btn" id="map-directions-btn">
+                  View Coordinates &amp; Directions
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-col reveal-right">
+            <div class="contact-form-card">
+              <div class="form-card-top">
+                <h3>Send a Private Inquiry</h3>
+                <span class="demo-tag">Frontend Demo Form</span>
+              </div>
+
+              <form id="contact-form" novalidate>
+                <div class="form-group">
+                  <label for="contact-name">Full Name *</label>
+                  <input type="text" id="contact-name" name="fullName" placeholder="e.g., Lady Eleanor Sterling" required />
+                  <span class="field-error" id="err-contact-name"></span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="contact-email">Email Address *</label>
+                    <input type="email" id="contact-email" name="email" placeholder="name@domain.com" required />
+                    <span class="field-error" id="err-contact-email"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="contact-phone">Phone Number *</label>
+                    <input type="tel" id="contact-phone" name="phone" placeholder="+41 79 000 00 00" required />
+                    <span class="field-error" id="err-contact-phone"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-subject">Subject *</label>
+                  <select id="contact-subject" name="subject" required>
+                    <option value="">Select an inquiry topic...</option>
+                    <option value="Suite Reservation">Suite &amp; Penthouse Reservation</option>
+                    <option value="Private Event">Private Gala or Diplomatic Event</option>
+                    <option value="Spa & Dining">L&rsquo;Orangerie Dining &amp; Spa Booking</option>
+                    <option value="Chauffeur & Aviation">Private Aviation &amp; Chauffeur Transfer</option>
+                    <option value="General Inquiry">General Concierge Request</option>
+                  </select>
+                  <span class="field-error" id="err-contact-subject"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message">Message *</label>
+                  <textarea id="contact-message" name="message" rows="4" placeholder="Share your preferred dates, special requests, or itinerary details..." required></textarea>
+                  <span class="field-error" id="err-contact-message"></span>
+                </div>
+
+                <button type="submit" class="btn btn-gold btn-block btn-lg">Send Message</button>
+              </form>
+
+              <div id="contact-feedback" class="form-feedback" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. ELEGANT FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-logo footer-logo">
+            <span class="logo-emblem" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+                <polygon points="18,2 34,18 18,34 2,18" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="logo-text-group">
+              <span class="logo-title">AURELIA PALACE</span>
+              <span class="logo-subtitle">PALACE COLLECTION</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            A sanctuary of timeless European architecture, serene waterfront vistas, and deeply personal five-star hospitality.
+          </p>
+          <div class="footer-socials">
+            <a href="#contact" class="social-pill" data-social="Instagram">IG</a>
+            <a href="#contact" class="social-pill" data-social="LinkedIn">IN</a>
+            <a href="#contact" class="social-pill" data-social="X">X</a>
+            <a href="#contact" class="social-pill" data-social="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>The Palace</h4>
+          <ul>
+            <li><a href="#about">Heritage &amp; Philosophy</a></li>
+            <li><a href="#rooms">Rooms &amp; Suites</a></li>
+            <li><a href="#restaurant">L&rsquo;Orangerie Dining</a></li>
+            <li><a href="#services">Spa &amp; Private Beach</a></li>
+            <li><a href="#offers">Curated Packages</a></li>
+            <li><a href="#gallery">Visual Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-col">
+          <h4>Contact &amp; Arrivals</h4>
+          <ul>
+            <li>18 Promenade des Palmiers</li>
+            <li>Geneva / C&ocirc;te d&rsquo;Azur</li>
+            <li><a href="tel:+41225550198">+41 22 555 01 98</a></li>
+            <li><a href="mailto:concierge@aureliapalace.com">concierge@aureliapalace.com</a></li>
+            <li>Helipad Code: LSGG-AP</li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h4>Private Gazette</h4>
+          <p>Receive seasonal invitations, culinary previews, and privileged suite offers.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <div class="newsletter-input-wrap">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Your email address" required />
+              <button type="submit" class="btn btn-gold">Join</button>
+            </div>
+            <span class="field-error" id="err-newsletter"></span>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Aurelia Palace Hotels &amp; Resorts. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#about" id="privacy-link">Privacy Policy</a>
+          <a href="#booking" id="terms-link">Reservation Terms</a>
+          <a href="#contact">Sustainability Charter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back To Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- UNIVERSAL INTERACTIVE MODAL (Room Details, Restaurant Menu, Table Reservation, Offers, Story) -->
+  <div id="universal-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Gallery Lightbox" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous Image">&#10094;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next Image">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
